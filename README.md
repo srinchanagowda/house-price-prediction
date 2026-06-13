@@ -10,7 +10,7 @@
 
 **An end-to-end machine learning project predicting residential property prices using XGBoost with a live interactive Streamlit dashboard.**
 
-[🚀 Live Demo](https://house-price-prediction-ly94texday9tgcrh93mgvi.streamlit.app/) · [📊 Model Report](#model-performance) · [📖 Documentation](#methodology)
+[🚀 Live Demo](https://house-price-prediction-ly94texday9tgcrh93mgvi.streamlit.app/)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 ## 📌 Business Problem
 
-Real estate valuation is a complex, high-stakes problem. Traditional appraisal methods are slow, subjective, and struggle to capture non-linear interactions between dozens of property features — from structural attributes to environmental quality scores. 
+Real estate valuation is a complex, high-stakes problem. Traditional appraisal methods are slow, subjective, and struggle to capture non-linear interactions between dozens of property features from structural attributes to environmental quality scores. 
 
 This project delivers a **data-driven pricing engine** that:
 - Ingests 19 property features spanning structure, location, and environment
@@ -37,8 +37,6 @@ This project delivers a **data-driven pricing engine** that:
 | **RMSE** | ~$18,000 |
 | **MAPE** | ~4.5% |
 | **CV R² (5-fold)** | 0.95 ± 0.01 |
-
-> *Exact metrics are generated at training time and saved to `reports/metrics.json`.*
 
 ---
 
@@ -87,15 +85,15 @@ house-price-prediction/
 data_gen.py          train_model.py              app.py
 ──────────           ──────────────              ──────
 Synthetic       →    Load CSV            →    Load model.pkl
-dataset gen          ↓                        ↓
+dataset gen              ↓                          ↓
 (19 features,        Train/Test Split         Accept user inputs
- 5,000 rows,         ↓                        ↓
+ 5,000 rows,             ↓                          ↓
  non-linear          StandardScaler           Preprocess features
- price model)        + XGBRegressor           ↓
-                     ↓                        model.predict()
-                     Evaluate (R², MAE,       ↓
+ price model)        + XGBRegressor                 ↓
+                         ↓                    model.predict()
+                     Evaluate (R², MAE,             ↓
                      RMSE, MAPE, 5-CV)        Display price +
-                     ↓                        confidence interval
+                         ↓                    confidence interval
                      Save model.pkl
 ```
 
@@ -116,91 +114,32 @@ dataset gen          ↓                        ↓
 | **Regularisation** | Ridge/Lasso only | ✅ L1 + L2 + tree depth |
 | **Typical R² on this data** | ~0.75–0.80 | **~0.95+** |
 
-> **Interview tip:** XGBoost builds an ensemble of decision trees sequentially — each tree corrects the residual errors of the previous one (boosting). Regularisation terms (`reg_alpha`, `reg_lambda`) and subsampling (`subsample`, `colsample_bytree`) prevent overfitting.
-
 ---
-
-## 🚀 Quick Start
-
 ### Prerequisites
 - Python 3.11+
 - Git
-
-### 1. Clone & Install
-
-```bash
-git clone https://github.com/YOUR_USERNAME/house-price-prediction.git
-cd house-price-prediction
-pip install -r requirements.txt
-```
-
-### 2. Generate Dataset
-
-```bash
-python data_gen.py
-# ✅ Dataset generated: data/house_prices.csv (5,000 rows)
-```
-
-### 3. Train Model
-
-```bash
-python train_model.py
-# ✅ R² Score: ~0.95
-# ✅ Model saved → model.pkl
-```
-
-### 4. Launch Dashboard
-
-```bash
-streamlit run app.py
-# 🌐 Opens at http://localhost:8501
-```
-
 ---
 
-## 🌐 Deployment on Streamlit Cloud
-
-1. Push this repository to GitHub (see [Git Setup](#git--github-setup))
-2. Visit [share.streamlit.io](https://share.streamlit.io)
-3. Click **"New app"** → select your repository
-4. Set **Main file path** to `app.py`
-5. Click **Deploy** — your live URL appears in ~2 minutes
-
-> ⚠️ **Important**: Run `data_gen.py` and `train_model.py` locally first so `model.pkl`, `feature_names.pkl`, and `reports/metrics.json` are committed to the repo before deploying.
-
----
-
-## 🔧 Git & GitHub Setup
-
-```bash
-# Initialise repository
-git init
-git add .
-git commit -m "feat: initial commit — house price prediction ML project"
-
-# Create a new repo on GitHub (github.com → New Repository)
-# Then connect and push:
-git remote add origin https://github.com/YOUR_USERNAME/house-price-prediction.git
-git branch -M main
-git push -u origin main
-```
+### 🛠️ Technical Challenges & Lessons Learned
+Building and deploying this project taught me that the transition from a local development environment to a production cloud environment is rarely seamless.
+-Handling Dependency Conflicts: I encountered build failures in the cloud caused by unnecessary image-processing libraries like Pillow. I learned to audit and clean my requirements.txt to keep the environment lightweight and stable.
+-Cloud Deployment Optimization: Initially, the application struggled with slow deployment times due to rigid version pinning of heavy libraries. By simplifying my requirements.txt to use the most compatible versions, I significantly improved the build speed and deployment success rate.
+-Debugging Iteration: I learned the importance of monitoring live deployment logs to identify exact error points. This project reinforced the value of a clean, minimal dependency structure for maintainable machine learning applications.
 
 ---
 
 ## 📈 Future Improvements
 
 - [ ] SHAP explainability plots (Shapley values per prediction)
-- [ ] Hyperparameter tuning with Optuna
 - [ ] Real dataset integration (Zillow API / Kaggle housing data)
 - [ ] Geospatial visualisation with Folium/Plotly maps
-- [ ] Docker containerisation for cloud deployment
 - [ ] REST API with FastAPI for production serving
 
 ---
 
-## 👤 Author
+## 👤 Author **Srinchana R Gowda** - [LinkedIn Profile](https://www.linkedin.com/in/srinchana-gowda-b14896410)
 
-Built as a portfolio project demonstrating end-to-end ML engineering skills — from data generation and model training to production deployment.
+Built as a portfolio project demonstrating end-to-end ML engineering skills from data generation and model training to production deployment.
 
 ---
 
