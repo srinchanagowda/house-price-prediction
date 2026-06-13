@@ -10,7 +10,7 @@
 
 **An end-to-end machine learning project predicting residential property prices using XGBoost with a live interactive Streamlit dashboard.**
 
-[🚀 Live Demo](#) · [📊 Model Report](#model-performance) · [📖 Documentation](#methodology)
+[🚀 Live Demo](https://house-price-prediction-ly94texday9tgcrh93mgvi.streamlit.app/) · [📊 Model Report](#model-performance) · [📖 Documentation](#methodology)
 
 </div>
 
