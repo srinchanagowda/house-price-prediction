@@ -1,0 +1,27 @@
+{
+  "hold_out_metrics": {
+    "r2_score": 0.9574,
+    "mae": 54312.49,
+    "rmse": 72017.85,
+    "mape_pct": 8.71
+  },
+  "cross_validation": {
+    "cv_r2_mean": 0.9557,
+    "cv_r2_std": 0.0035
+  },
+  "top10_importances": {
+    "sqft": 0.440557599067688,
+    "neighborhood_rating": 0.32586243748664856,
+    "dist_to_center": 0.0579424686729908,
+    "has_pool": 0.021746866405010223,
+    "crime_rate": 0.020828645676374435,
+    "air_quality": 0.020674463361501694,
+    "num_bedrooms": 0.01336306519806385,
+    "num_bathrooms": 0.012620730325579643,
+    "noise_level": 0.010886400006711483,
+    "dist_to_school": 0.0101771280169487
+  },
+  "train_size": 4000,
+  "test_size": 1000,
+  "training_time_sec": 3.31
+}
