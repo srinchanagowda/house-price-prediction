@@ -122,8 +122,11 @@ dataset gen              ↓                          ↓
 
 ### 🛠️ Technical Challenges & Lessons Learned
 Building and deploying this project taught me that the transition from a local development environment to a production cloud environment is rarely seamless.
+
 -Handling Dependency Conflicts: I encountered build failures in the cloud caused by unnecessary image-processing libraries like Pillow. I learned to audit and clean my requirements.txt to keep the environment lightweight and stable.
+
 -Cloud Deployment Optimization: Initially, the application struggled with slow deployment times due to rigid version pinning of heavy libraries. By simplifying my requirements.txt to use the most compatible versions, I significantly improved the build speed and deployment success rate.
+
 -Debugging Iteration: I learned the importance of monitoring live deployment logs to identify exact error points. This project reinforced the value of a clean, minimal dependency structure for maintainable machine learning applications.
 
 ---
